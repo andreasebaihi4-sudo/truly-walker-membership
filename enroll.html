@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E2F55">
+<title>Enroll · WalkerRx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, reassuring checkout — one question at a time
+   IDEA: a pharmacy member card being filled out, step by step
+   PICTURE: the stepper + form column, coverage summary card beside it
+   COLOUR and TYPE: WalkerRx navy #1E2F55, teal #52A89C, white; Poppins + Inter
+   LAYOUT: header, step rail, form left, sticky summary right; stacks on phones */
+:root{color-scheme:light;--navy:#1E2F55;--navy2:#16233F;--teal:#52A89C;--teal-d:#3E8C81;--tint:#EEF6F5;--ink:#1B2433;--mute:#5B6577;--line:#DDE3EB;--err:#C2412D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F6F8FB;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;color:var(--navy);margin:0;line-height:1.15;text-wrap:balance}
+a{color:var(--teal-d)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:0;font:600 15px Poppins,sans-serif;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn-p{background:var(--teal);color:#fff}.btn-p:hover{background:var(--teal-d)}.btn-p:disabled{opacity:.55;cursor:not-allowed}
+.btn-g{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<style>
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:600 21px Poppins,sans-serif;color:var(--navy)}.logo b span{color:var(--teal)}
+.secure{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="WalkerRx Weight Management Program home">
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1E2F55"/><g transform="rotate(-40 20 20)"><rect x="8" y="14.5" width="24" height="11" rx="5.5" fill="#fff"/><path d="M20 14.5h6.5a5.5 5.5 0 0 1 0 11H20z" fill="#52A89C"/></g></svg>
+      <b>Walker<span>Rx</span></b>
+    </a>
+    <span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure enrollment</span>
+  </div>
+</header>
+
+<style>
+.rail{padding:24px 0 8px}
+.rail p{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rail li{display:flex;align-items:center;gap:10px;padding-top:10px;border-top:4px solid var(--line);font:500 14px Inter,sans-serif;color:var(--mute)}
+.rail li i{font-style:normal;width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);font:600 13px Poppins,sans-serif}
+.rail li.done{border-color:var(--teal);color:var(--navy)}.rail li.done i{background:var(--teal);border-color:var(--teal);color:#fff}
+.rail li.on{border-color:var(--navy);color:var(--navy);font-weight:600}.rail li.on i{background:var(--navy);border-color:var(--navy);color:#fff}
+.rail button{all:unset;cursor:pointer;display:contents}
+@media(max-width:560px){.rail li span{display:none}.rail li{justify-content:center}}
+</style>
+<nav class="wrap rail" aria-label="Enrollment steps">
+  <p id="stepTxt">Step 1 of 4 · Plan</p>
+  <ol id="rail"></ol>
+</nav>
+
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;padding:16px 0 120px}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3.5vw,36px)}
+.box h1{font-size:clamp(26px,3.4vw,34px);font-weight:700}
+.box .sub{color:var(--mute);margin:10px 0 26px;max-width:40em}
+.box h2{font-size:18px;margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label.f{display:block;font-weight:500;font-size:14px;color:var(--navy)}
+label.f input,label.f select{display:block;width:100%;margin-top:6px;min-height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font:16px Inter,sans-serif;color:var(--ink);background:#fff}
+label.f input:focus,label.f select:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(82,168,156,.2)}
+label.f.bad input,label.f.bad select{border-color:var(--err)}
+.msg{display:none;color:var(--err);font-size:13px;margin-top:5px}.bad .msg{display:block}
+.hint{font-size:13px;color:var(--mute);font-weight:400}
+.plan{margin-top:26px;border:2px solid var(--teal);border-radius:16px;padding:20px;background:var(--tint)}
+.plan .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.plan h3{font-size:18px}.plan .pr{font:700 22px Poppins,sans-serif;color:var(--navy);white-space:nowrap}.plan .pr small{font-size:13px;font-weight:500;color:var(--mute)}
+.plan ul{margin:12px 0 0;padding-left:20px;color:var(--ink);font-size:15px}
+.plan .inc{margin-top:12px;font-size:14px;font-weight:600;color:var(--teal-d)}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal)}
+.chk.bad span{color:var(--err)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.tabs button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 15px Poppins,sans-serif;color:var(--navy);cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--teal);background:var(--tint)}
+.demo{font-size:13px;color:var(--mute);background:#F2F4F8;border-radius:10px;padding:10px 12px;margin-bottom:18px}
+.rv{border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:16px}
+.rv .h{display:flex;justify-content:space-between;align-items:center;padding:12px 0 4px}
+.rv .h b{font:600 16px Poppins,sans-serif;color:var(--navy)}
+.rv .h button{all:unset;cursor:pointer;color:var(--teal-d);font-weight:600;font-size:14px;padding:6px}
+.rv dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:6px 14px;margin:6px 0 14px;font-size:15px}
+.rv dt{color:var(--mute)}.rv dd{margin:0;overflow-wrap:anywhere}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap-reverse}
+.nav .btn{flex:1 1 180px;max-width:260px}.nav .btn-p{margin-left:auto}
+.alert{display:none;background:#FDF1EE;color:var(--err);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:18px}.alert.show{display:block}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.rv dl{grid-template-columns:1fr}.rv dt{margin-top:6px}}
+</style>
+<style>
+aside .box{position:sticky;top:20px;padding:24px}
+aside h2{font-size:17px;margin-bottom:14px}
+aside .line{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:8px 0}
+aside .tot{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-weight:600;color:var(--navy)}
+aside .tot b{font:700 20px Poppins,sans-serif;white-space:nowrap}
+aside .note{font-size:13px;color:var(--mute);margin:14px 0 0}
+aside .help{font-size:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute)}
+.bar{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:none}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:12px max(5vw,16px);justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -8px 24px -12px rgba(30,47,85,.25)}
+ .bar div{font-size:13px;color:var(--mute)}.bar b{display:block;font:700 17px Poppins,sans-serif;color:var(--navy)}}
+</style>
+<main id="main" class="wrap layout">
+  <form id="form" class="box" novalidate>
+    <div class="alert" id="alert" role="alert"></div>
+    <div id="view"></div>
+  </form>
+  <aside aria-label="Your coverage">
+    <div class="box">
+      <h2>Your coverage</h2>
+      <div class="line"><span>Weight Management Membership</span><span>$129.00</span></div>
+      <div class="line"><span class="hint">Covered</span><span class="hint">Just me</span></div>
+      <div class="line tot"><span>Monthly price</span><b>$129.00/mo</b></div>
+      <p class="note">Medication is billed separately by TrulyRx after a clinical review. Same price by card or bank — no surcharge.</p>
+      <!-- TODO: add WalkerRx member services phone number -->
+      <p class="help">Questions? Contact WalkerRx Member Services at <a href="https://walkerrxbenefits.com">walkerrxbenefits.com</a>.</p>
+    </div>
+  </aside>
+</main>
+<div class="bar" id="bar"><div>Weight Management Membership<b>$129.00/mo</b></div><button class="btn btn-p" type="button" id="barNext">Continue</button></div>
+
+<style>
+.done-wrap{text-align:center;padding:12px 0}
+.done-wrap .ok{width:72px;height:72px;border-radius:50%;background:var(--tint);display:grid;place-items:center;margin:0 auto 20px}
+.done-wrap h1{margin-bottom:10px}
+.next{text-align:left;background:var(--navy);color:#fff;border-radius:16px;padding:22px;margin:26px 0 0}
+.next h3{color:#fff;font-size:18px;margin-bottom:6px}.next p{color:#C9D2E3;margin:0 0 16px;font-size:15px}
+.ref{font-size:14px;color:var(--mute);margin-top:18px}
+</style>
+
+<script>
+{
+const STEPS=['Plan','Your details','Payment','Review'];
+const STATES='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+const d={dob:'',state:'',first:'',last:'',email:'',phone:'',addr1:'',addr2:'',city:'',zip:'',sms:false,pay:'card',cardName:'',card:'',exp:'',cvc:'',bankName:'',routing:'',account:'',acctType:'checking',ack1:false,ack2:false,ack3:false};
+let step=0,done=false;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits=v=>String(v).replace(/\D/g,'');
+const fld=(k,label,o={})=>`<label class="f${o.full?' full':''}" data-k="${k}">${label}${o.hint?` <span class="hint">${o.hint}</span>`:''}<input name="${k}" id="f-${k}" type="${o.type||'text'}" value="${esc(d[k])}" ${o.ac?`autocomplete="${o.ac}"`:''} ${o.im?`inputmode="${o.im}"`:''} ${o.ph?`placeholder="${o.ph}"`:''} ${o.max?`maxlength="${o.max}"`:''}><span class="msg">${o.msg||'Required'}</span></label>`;
+const stateSel=()=>`<label class="f" data-k="state">State<select name="state" id="f-state" autocomplete="address-level1"><option value="">Choose</option>${STATES.map(s=>`<option${d.state===s?' selected':''}>${s}</option>`).join('')}</select><span class="msg">Choose your state</span></label>`;
+const age=dob=>{const b=new Date(dob+'T00:00:00');if(isNaN(b))return -1;const t=new Date();let a=t.getFullYear()-b.getFullYear();const m=t.getMonth()-b.getMonth();if(m<0||(m===0&&t.getDate()<b.getDate()))a--;return a};
+const mask=v=>v?'•••• '+digits(v).slice(-4):'';
+
+const views=[
+()=>`<h1>Choose your plan</h1><p class="sub">We only need two things to confirm your price. Your name and contact details come next.</p>
+<div class="grid">${fld('dob','Date of birth',{type:'date',ac:'bday',msg:'You must be 18 or older to enroll'})}${stateSel()}</div>
+<div class="plan"><div class="hd"><h3>Weight Management Membership</h3><div class="pr">$129.00<small>/mo</small></div></div>
+<ul><li>Member pricing on GLP-1 medication through TrulyRx</li><li>Licensed provider review of your health intake</li><li>Home delivery if prescribed</li></ul>
+<div class="inc">✓ Just me · one adult per membership</div></div>`,
+()=>`<h1>Your details</h1><p class="sub">This is who the membership is for. We'll use your email to send your welcome kit and TrulyRx health intake link.</p>
+<div class="grid">${fld('first','First name',{ac:'given-name'})}${fld('last','Last name',{ac:'family-name'})}
+${fld('email','Email',{type:'email',ac:'email',msg:'Enter a valid email'})}${fld('phone','Mobile phone',{type:'tel',ac:'tel',im:'tel',msg:'Enter a 10-digit phone number'})}
+${fld('addr1','Street address',{ac:'address-line1',full:true})}${fld('addr2','Apt, suite',{ac:'address-line2',hint:'(optional)',full:true})}
+${fld('city','City',{ac:'address-level2'})}<label class="f">State<input value="${esc(d.state)}" disabled><span class="hint">From step 1 — change it in Plan</span></label>
+${fld('zip','ZIP code',{ac:'postal-code',im:'numeric',max:5,msg:'Enter a 5-digit ZIP'})}</div>
+<label class="chk"><input type="checkbox" name="sms" ${d.sms?'checked':''}><span>Text me shipping updates and dose reminders. Message and data rates may apply. <span class="hint">(optional)</span></span></label>`,
+()=>`<h1>Payment</h1><p class="sub">Your membership renews monthly at $129.00. Cancel anytime.</p>
+<div class="tabs" role="group" aria-label="Payment method"><button type="button" data-pay="card" aria-pressed="${d.pay==='card'}">Card</button><button type="button" data-pay="bank" aria-pressed="${d.pay==='bank'}">Bank account</button></div>
+<!-- TODO: replace these demo fields with your processor's hosted fields (e.g. Stripe Payment Element / Authorize.net Accept.js) so card and bank numbers never touch your server -->
+<div class="demo">Preview only — in production these fields are supplied by the payment processor.</div>
+${d.pay==='card'?`<div class="grid">${fld('cardName','Name on card',{ac:'cc-name',full:true})}${fld('card','Card number',{ac:'cc-number',im:'numeric',ph:'1234 1234 1234 1234',msg:'Enter a valid card number',full:true})}${fld('exp','Expiration',{ac:'cc-exp',im:'numeric',ph:'MM / YY',max:7,msg:'Enter MM / YY'})}${fld('cvc','Security code',{ac:'cc-csc',im:'numeric',max:4,msg:'3–4 digits'})}</div>`
+:`<div class="grid">${fld('bankName','Account holder name',{ac:'name',full:true})}${fld('routing','Routing number',{im:'numeric',max:9,msg:'9 digits'})}${fld('account','Account number',{im:'numeric',max:17,msg:'4–17 digits'})}
+<label class="f full">Account type<select name="acctType"><option value="checking"${d.acctType==='checking'?' selected':''}>Checking</option><option value="savings"${d.acctType==='savings'?' selected':''}>Savings</option></select></label></div>`}
+<p class="hint" style="margin-top:18px">Same $129.00 price by card or bank — no card surcharge. You won't be charged until you confirm on the next step.</p>`,
+()=>`<h1>Review your membership</h1><p class="sub">Check everything, accept the terms, and confirm.</p>
+<div class="rv"><div class="h"><b>Plan</b><button type="button" data-go="0">Edit</button></div><dl><dt>Membership</dt><dd>Weight Management Membership — Just me</dd><dt>Monthly price</dt><dd>$129.00/mo</dd><dt>Date of birth</dt><dd>${esc(d.dob)}</dd><dt>State</dt><dd>${esc(d.state)}</dd></dl></div>
+<div class="rv"><div class="h"><b>Your details</b><button type="button" data-go="1">Edit</button></div><dl><dt>Name</dt><dd>${esc(d.first)} ${esc(d.last)}</dd><dt>Email</dt><dd>${esc(d.email)}</dd><dt>Phone</dt><dd>${esc(d.phone)}</dd><dt>Address</dt><dd>${esc(d.addr1)}${d.addr2?', '+esc(d.addr2):''}, ${esc(d.city)}, ${esc(d.state)} ${esc(d.zip)}</dd></dl></div>
+<div class="rv"><div class="h"><b>Payment</b><button type="button" data-go="2">Edit</button></div><dl><dt>Method</dt><dd>${d.pay==='card'?'Card '+esc(mask(d.card)):'Bank ('+esc(d.acctType)+') '+esc(mask(d.account))}</dd><dt>Due today</dt><dd>$129.00</dd></dl></div>
+<label class="chk" data-k="ack1"><input type="checkbox" name="ack1" ${d.ack1?'checked':''}><span>I understand this is a membership program, <b>not health insurance</b>, and does not provide major medical coverage.</span></label>
+<label class="chk" data-k="ack2"><input type="checkbox" name="ack2" ${d.ack2?'checked':''}><span>I understand medication is <b>not included</b> in the $129 membership, is billed separately by TrulyRx, and requires a licensed provider's approval.</span></label>
+<!-- TODO: link to WalkerRx membership terms and privacy policy -->
+<label class="chk" data-k="ack3"><input type="checkbox" name="ack3" ${d.ack3?'checked':''}><span>I agree to the <a href="#terms">Membership Terms</a> and <a href="#privacy">Privacy Policy</a>, and authorize WalkerRx to charge $129.00 monthly to my payment method until I cancel.</span></label>`
+];
+
+const ok={
+dob:v=>age(v)>=18&&age(v)<120,state:v=>!!v,first:v=>v.trim().length>0,last:v=>v.trim().length>0,
+email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),phone:v=>digits(v).length===10,addr1:v=>v.trim().length>2,city:v=>v.trim().length>1,zip:v=>/^\d{5}$/.test(v),
+cardName:v=>v.trim().length>1,card:v=>{const n=digits(v);return n.length>=13&&n.length<=19},exp:v=>{const m=v.match(/^(\d{2})\s*\/\s*(\d{2})$/);if(!m||+m[1]<1||+m[1]>12)return false;const e=new Date(2000+ +m[2],+m[1]);return e>new Date()},cvc:v=>/^\d{3,4}$/.test(v),
+bankName:v=>v.trim().length>1,routing:v=>/^\d{9}$/.test(v),account:v=>/^\d{4,17}$/.test(v),ack1:v=>v,ack2:v=>v,ack3:v=>v};
+const need=[['dob','state'],['first','last','email','phone','addr1','city','zip'],null,['ack1','ack2','ack3']];
+const req=()=>step===2?(d.pay==='card'?['cardName','card','exp','cvc']:['bankName','routing','account']):need[step];
+
+function rail(){
+  $('#stepTxt').textContent=`Step ${step+1} of 4 · ${STEPS[step]}`;
+  $('#rail').innerHTML=STEPS.map((s,i)=>{const c=i<step?'done':i===step?'on':'';const inner=`<i>${i<step?'✓':i+1}</i><span>${s}</span>`;return `<li class="${c}"${i===step?' aria-current="step"':''}>${i<step?`<button type="button" data-go="${i}" aria-label="Back to ${s}">${inner}</button>`:inner}</li>`}).join('');
+}
+function render(focus){
+  if(done)return;
+  rail();
+  $('#alert').className='alert';
+  const last=step===3;
+  $('#view').innerHTML=views[step]()+`<div class="nav">${step?'<button type="button" class="btn btn-g" data-back>Back</button>':'<a class="btn btn-g" href="index.html">Back to program</a>'}<button type="submit" class="btn btn-p">${last?'Confirm and pay $129.00':step===2?'Review':'Continue'}</button></div>`;
+  $('#barNext').textContent=last?'Confirm':'Continue';
+  if(focus){const h=$('#view h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'})}
+}
+function check(){
+  let bad=[];
+  for(const k of req()){const good=ok[k](d[k]);const el=document.querySelector(`[data-k="${k}"]`);if(el)el.classList.toggle('bad',!good);if(!good)bad.push(k)}
+  if(bad.length){const a=$('#alert');a.textContent=step===3?'Please accept all three acknowledgments to continue.':'Please fix the highlighted fields.';a.className='alert show';const f=document.getElementById('f-'+bad[0])||document.querySelector(`[name="${bad[0]}"]`);f&&f.focus()}
+  return !bad.length;
+}
+function finish(){
+  // TODO: POST enrollment to your backend → create member in the Walker Member & Eligibility API,
+  // start the $129/mo subscription with the processor token, then email the TrulyRx intake link.
+  done=true;
+  const ref='WRX-'+Date.now().toString(36).toUpperCase().slice(-6);
+  $('#stepTxt').textContent='Enrollment complete';
+  $('#rail').innerHTML=STEPS.map(s=>`<li class="done"><i>✓</i><span>${s}</span></li>`).join('');
+  $('#bar').style.display='none';
+  $('#view').innerHTML=`<div class="done-wrap"><div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3E8C81" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+<h1>Welcome to WalkerRx, ${esc(d.first)}.</h1><p class="sub" style="margin-inline:auto">Your Weight Management Membership is active. A confirmation is on its way to ${esc(d.email)}.</p>
+<div class="next"><h3>Next: complete your health review</h3><p>A licensed provider reviews your TrulyRx intake to see if GLP-1 treatment is right for you. It takes about 10 minutes.</p>
+<!-- TODO: link to the TrulyRx intake for WalkerRx members (pass member id / ref) -->
+<a class="btn btn-p" href="#trulyrx-intake">Start my health review</a></div>
+<p class="ref">Confirmation number ${esc(ref)} <span class="hint">(sample)</span></p></div>`;
+  $('#view').querySelector('h1').tabIndex=-1;$('#view').querySelector('h1').focus();
+}
+
+$('#form').addEventListener('input',e=>{
+  const t=e.target;if(!t.name||!(t.name in d))return;
+  let v=t.type==='checkbox'?t.checked:t.value;
+  if(t.name==='card'){v=digits(v).slice(0,19).replace(/(\d{4})(?=\d)/g,'$1 ');t.value=v}
+  if(t.name==='exp'){const n=digits(v).slice(0,4);v=n.length>2?n.slice(0,2)+' / '+n.slice(2):n;t.value=v}
+  if(t.name==='phone'){const n=digits(v).slice(0,10);v=n.length>6?`(${n.slice(0,3)}) ${n.slice(3,6)}-${n.slice(6)}`:n.length>3?`(${n.slice(0,3)}) ${n.slice(3)}`:n;t.value=v}
+  if(['zip','cvc','routing','account'].includes(t.name)){v=digits(v);t.value=v}
+  d[t.name]=v;
+  const w=t.closest('.bad');if(w&&ok[t.name]&&ok[t.name](v))w.classList.remove('bad');
+});
+$('#form').addEventListener('change',e=>{if(e.target.name==='acctType')d.acctType=e.target.value});
+$('#form').addEventListener('submit',e=>{e.preventDefault();if(done||!check())return;if(step===3)return finish();step++;render(true)});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){step=+g.dataset.go;render(true);return}
+  if(e.target.closest('[data-back]')){step--;render(true);return}
+  const p=e.target.closest('[data-pay]');if(p){d.pay=p.dataset.pay;render(false);return}
+});
+$('#barNext').addEventListener('click',()=>$('#form').requestSubmit());
+render(false);
+}
+</script>
+</body>
+</html>
